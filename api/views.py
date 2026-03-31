@@ -21,7 +21,7 @@ def studentsView(request):
     return Response(serializer.errors,status=status.HTTP_400_BAD_REQUEST)
 
 
-@api_view(['GET','PUT'])
+@api_view(['GET','PUT','DELETE'])
 def studentDetailView(request,pk):
   try:
     student = Student.objects.get(pk=pk)
@@ -40,6 +40,9 @@ def studentDetailView(request,pk):
     else:
       return Response(serializer.errors,status=status.HTTP_400_BAD_REQUEST)
 
+  elif request.method == 'DELETE':
+    student.delete()
+    return Response(status=status.HTTP_204_NO_CONTENT)
 
 
 
